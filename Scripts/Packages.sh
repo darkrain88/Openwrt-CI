@@ -41,7 +41,7 @@ UPDATE_PACKAGE() {
 	fi
 }
 
-#安装和更新 Passwall
+#安装和更新 Passwall / Passwall2
 ADD_PASSWALL() {
 	local PKG_NAME
 	local PKG_NAMES=(
@@ -50,17 +50,34 @@ ADD_PASSWALL() {
 		simple-obfs tcping v2ray-plugin xray-plugin geoview shadow-tls smartdns
 	)
 
+	# 清理旧导入，确保脚本可以重复执行。
+	rm -rf \
+		./package/passwall-packages \
+		./package/passwall-luci \
+		./package/passwall2 \
+		./package/luci-app-passwall2
+
 	for PKG_NAME in "${PKG_NAMES[@]}"; do
 		rm -rf "./feeds/packages/net/$PKG_NAME"
 	done
 
-	rm -rf ./feeds/luci/applications/luci-app-passwall
+	rm -rf \
+		./feeds/luci/applications/luci-app-passwall \
+		./feeds/luci/applications/luci-app-passwall2
+
 	git clone --depth=1 --single-branch --branch main \
 		https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git \
 		./package/passwall-packages
 	git clone --depth=1 --single-branch --branch main \
 		https://github.com/Openwrt-Passwall/openwrt-passwall.git \
 		./package/passwall-luci
+	git clone --depth=1 --single-branch --branch main \
+		https://github.com/Openwrt-Passwall/openwrt-passwall2.git \
+		./package/passwall2
+
+	# Passwall2 仓库只有 LuCI 包需要直接引入。
+	cp -rf ./package/passwall2/luci-app-passwall2 ./package/
+	rm -rf ./package/passwall2
 }
 
 # 调用示例
@@ -82,7 +99,6 @@ UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
 ADD_PASSWALL
-UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
 
 UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "main" "" "axonhub diskmanager gecoosac miniupnpd  luci-app-timewol luci-app-upnp luci-app-wolplus luci-app-wolultra"
