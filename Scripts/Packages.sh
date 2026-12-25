@@ -59,17 +59,10 @@ UPDATE_PACKAGE "vantage" "anothaDev/luci-theme-vantage" "main"
 UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
+UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
 UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
+UPDATE_PACKAGE "passwall_packages" "Openwrt-Passwall/openwrt-passwall-packages" "main" "pkg"
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
-
-# 移除 feeds 自带的 PassWall 核心库和过时 LuCI 版本
-rm -rf ./feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
-rm -rf ./feeds/luci/applications/luci-app-passwall
-
-# 使用 PassWall 官方软件包仓库替换 feeds 中的旧版本
-rm -rf ./package/passwall-packages ./package/passwall-luci
-git clone --depth=1 --single-branch --branch main https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git ./package/passwall-packages
-git clone --depth=1 --single-branch --branch main https://github.com/Openwrt-Passwall/openwrt-passwall.git ./package/passwall-luci
 
 UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "main" "" "axonhub diskmanager gecoosac miniupnpd  luci-app-timewol luci-app-upnp luci-app-wolplus luci-app-wolultra"
 
