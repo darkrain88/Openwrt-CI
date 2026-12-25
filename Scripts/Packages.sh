@@ -41,6 +41,28 @@ UPDATE_PACKAGE() {
 	fi
 }
 
+#安装和更新 Passwall
+ADD_PASSWALL() {
+	local PKG_NAME
+	local PKG_NAMES=(
+		xray-core v2ray-geodata sing-box chinadns-ng dns2socks hysteria
+		ipt2socks microsocks naiveproxy shadowsocks-rust shadowsocksr-libev
+		simple-obfs tcping v2ray-plugin xray-plugin geoview shadow-tls smartdns
+	)
+
+	for PKG_NAME in "${PKG_NAMES[@]}"; do
+		rm -rf "./feeds/packages/net/$PKG_NAME"
+	done
+
+	rm -rf ./feeds/luci/applications/luci-app-passwall
+	git clone --depth=1 --single-branch --branch main \
+		https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git \
+		./package/passwall-packages
+	git clone --depth=1 --single-branch --branch main \
+		https://github.com/Openwrt-Passwall/openwrt-passwall.git \
+		./package/passwall-luci
+}
+
 # 调用示例
 # UPDATE_PACKAGE "OpenAppFilter" "destan19/OpenAppFilter" "master" "" "custom_name1 custom_name2"
 # UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "luci-app-appfilter oaf" 这样会把原有的open-app-filter，luci-app-appfilter，oaf相关组件删除，不会出现coremark错误。
@@ -59,9 +81,8 @@ UPDATE_PACKAGE "vantage" "anothaDev/luci-theme-vantage" "main"
 UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
-UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
+ADD_PASSWALL
 UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
-UPDATE_PACKAGE "passwall_packages" "Openwrt-Passwall/openwrt-passwall-packages" "main" "pkg"
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
 
 UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "main" "" "axonhub diskmanager gecoosac miniupnpd  luci-app-timewol luci-app-upnp luci-app-wolplus luci-app-wolultra"
